@@ -31,7 +31,7 @@
                     @if ($dataMenu->gambar)
                         <img src="{{ asset($dataMenu->gambar) }}" width="125px">
                     @else
-                        <img src="{{ asset('menukosong.png') }}" width="125px">
+                        <img src="{{ asset('Menu Kosong.png') }}" width="125px">
                     @endif
                 </td>
                 <td>{{ $dataMenu->nama }}</td>
