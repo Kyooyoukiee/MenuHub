@@ -15,6 +15,10 @@
             "dest": "/public/img/$1"
         },
         {
+            "src": "/images/(.*)",
+            "dest": "/public/images/$1"
+        },
+        {
             "src": "/(.*)",
             "dest": "/api/index.php"
         }
