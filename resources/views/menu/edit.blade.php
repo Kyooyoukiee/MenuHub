@@ -67,10 +67,10 @@
                 <div class="mt-2 flex flex-col gap-4 rounded-md bg-stone-50 p-3 sm:flex-row sm:items-center">
                     @if ($dataMenu->gambar)
                         <img src="{{ asset($dataMenu->gambar) }}" alt="Foto {{ $dataMenu->nama }}"
-                            class="aspect-[4/3] w-full rounded-md bg-stone-200 object-contain sm:w-36">
+                            class="aspect-[4/3] w-full rounded-md bg-stone-200 object-cover sm:w-36">
                     @else
                         <img src="{{ asset('images/default.png') }}" alt="Belum ada foto untuk menu {{ $dataMenu->nama }}"
-                            class="aspect-[4/3] w-full rounded-md bg-stone-200 object-contain sm:w-36">
+                            class="aspect-[4/3] w-full rounded-md bg-stone-200 object-cover sm:w-36">
                     @endif
                     <div class="min-w-0 flex-1">
                         <label for="gambar" class="block text-sm font-medium text-stone-800">Pilih foto pengganti</label>
