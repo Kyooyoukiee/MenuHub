@@ -30,13 +30,13 @@
             <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 @foreach ($daftarMenu as $dataMenu)
                     <li class="min-w-0 overflow-hidden rounded-lg border border-stone-200 bg-white">
-                        <div class="aspect-[4/3] bg-stone-200">
+                        <div class="bg-stone-100">
                             @if ($dataMenu->gambar)
                                 <img src="{{ asset($dataMenu->gambar) }}" alt="Foto {{ $dataMenu->nama }}"
-                                    class="h-full w-full object-cover" loading="lazy">
+                                    class="block h-auto w-full" loading="lazy">
                             @else
                                 <img src="{{ asset('images/default.png') }}"
-                                    alt="Belum ada foto untuk {{ $dataMenu->nama }}" class="h-full w-full object-cover"
+                                    alt="Belum ada foto untuk {{ $dataMenu->nama }}" class="block h-auto w-full"
                                     loading="lazy">
                             @endif
                         </div>
@@ -53,13 +53,10 @@
                                 <a href="{{ route('menu.edit', $dataMenu->id) }}"
                                     class="inline-flex min-h-11 flex-1 items-center justify-center rounded-md border border-stone-300 px-3 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-100 active:bg-stone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">Edit
                                     menu</a>
-                                <form action="{{ route('menu.destroy', $dataMenu->id) }}" method="POST"
-                                    onsubmit="return confirm('Yakin ingin menghapus menu ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                        class="inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-semibold text-rose-800 transition-colors hover:bg-rose-50 active:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-800">Hapus</button>
-                                </form>
+                                <button type="button" data-delete-menu
+                                    data-delete-url="{{ route('menu.destroy', $dataMenu->id) }}"
+                                    data-menu-name="{{ $dataMenu->nama }}"
+                                    class="inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-semibold text-rose-800 transition-colors hover:bg-rose-50 active:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-800">Hapus</button>
                             </div>
                         </div>
                     </li>
@@ -76,4 +73,27 @@
             </div>
         @endif
     </section>
+
+    @if ($daftarMenu->isNotEmpty())
+        <dialog id="delete-menu-dialog" aria-labelledby="delete-menu-title" aria-describedby="delete-menu-description"
+            class="fixed left-1/2 top-1/2 m-0 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-stone-200 bg-white p-0 text-stone-900 shadow-2xl backdrop:bg-stone-950/50">
+            <div class="p-5 sm:p-6">
+                <p class="text-sm font-semibold text-rose-800">Konfirmasi hapus</p>
+                <h2 id="delete-menu-title" class="mt-2 text-xl font-semibold tracking-tight text-stone-950">Hapus menu ini?</h2>
+                <p id="delete-menu-description" class="mt-2 text-sm leading-6 text-stone-600">
+                    Menu ini akan dihapus dari daftar. Tindakan ini tidak bisa dibatalkan.
+                </p>
+
+                <form id="delete-menu-form" method="POST" class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                    @csrf
+                    @method('DELETE')
+                    <button type="button" data-close-delete-dialog
+                        class="inline-flex min-h-11 items-center justify-center rounded-md border border-stone-300 px-4 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                        autofocus>Batal</button>
+                    <button type="submit"
+                        class="inline-flex min-h-11 items-center justify-center rounded-md bg-rose-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-rose-900 active:bg-rose-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-800">Ya, hapus menu</button>
+                </form>
+            </div>
+        </dialog>
+    @endif
 @endsection
