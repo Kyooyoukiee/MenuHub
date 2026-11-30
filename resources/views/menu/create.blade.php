@@ -15,7 +15,7 @@
             <div role="alert" class="mt-6 rounded-md border border-rose-800/30 bg-rose-50 px-4 py-3 text-sm text-rose-950">Ada isian yang perlu diperiksa. Pesan kesalahan ada di bawah kolom terkait.</div>
         @endif
 
-        <form action="{{ route('menu.store') }}" method="POST" enctype="multipart/form-data" class="mt-7 space-y-5 rounded-lg border border-stone-200 bg-white p-5 sm:p-7">
+        <form action="{{ route('menu.store') }}" method="POST" enctype="multipart/form-data" class="mt-7 space-y-5 rounded-lg border border-stone-200 bg-white p-5 sm:p-7" novalidate>
             @csrf
             <div>
                 <label for="nama" class="block text-sm font-semibold text-stone-800">Nama menu <span class="text-rose-800">*</span></label>

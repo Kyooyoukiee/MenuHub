@@ -31,9 +31,14 @@
                 @foreach ($daftarMenu as $dataMenu)
                     <li class="min-w-0 overflow-hidden rounded-lg border border-stone-200 bg-white">
                         <div class="aspect-[4/3] bg-stone-200">
-                            <img src="{{ $dataMenu->gambar ? asset('storage/' . $dataMenu->gambar) : asset('images/default.png') }}"
-                                alt="Belum ada foto untuk {{ $dataMenu->nama }}" class="h-full w-full object-cover"
-                                loading="lazy">
+                            @if ($dataMenu->gambar)
+                                <img src="{{ asset($dataMenu->gambar) }}" alt="Foto {{ $dataMenu->nama }}"
+                                    class="h-full w-full object-cover" loading="lazy">
+                            @else
+                                <img src="{{ asset('images/default.png') }}"
+                                    alt="Belum ada foto untuk {{ $dataMenu->nama }}" class="h-full w-full object-cover"
+                                    loading="lazy">
+                            @endif
                         </div>
                         <div class="p-4 sm:p-5">
                             <div class="flex items-start justify-between gap-3">

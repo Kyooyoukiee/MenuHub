@@ -52,8 +52,8 @@ class MenuController extends Controller
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
             $namaFile = $file->hashName();
-            $file->move(public_path('gambar_menu'), $namaFile);
-            $pathGambar = 'gambar_menu/' . $namaFile;
+            $file->move(public_path('images/menu'), $namaFile);
+            $pathGambar = 'images/menu/' . $namaFile;
         }
 
         // 4. Simpan ke database
@@ -103,8 +103,8 @@ class MenuController extends Controller
 
             $file = $request->file('gambar');
             $namaFile = $file->hashName();
-            $file->move(public_path('gambar_menu'), $namaFile);
-            $menu->gambar = 'gambar_menu/' . $namaFile;
+            $file->move(public_path('images/menu'), $namaFile);
+            $menu->gambar = 'images/menu/' . $namaFile;
         }
 
         $menu->nama = $request->nama;
